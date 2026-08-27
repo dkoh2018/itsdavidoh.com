@@ -7,6 +7,14 @@ export interface WorkExperience {
 
 export const experiences: WorkExperience[] = [
   {
+    title: "data engineer",
+    company: "",
+    date: "present",
+    description: [
+      "pipelines, modeling, and keeping numbers trustworthy. the rest of this page is how i got here.",
+    ],
+  },
+  {
     title: "master of science: computer science",
     company: "depaul university",
     date: "2024 - present",

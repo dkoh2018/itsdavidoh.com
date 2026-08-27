@@ -9,9 +9,9 @@ const Navigation = () => {
   const navItems = [
     { name: "Home", path: "/" },
     { name: "Ethos", path: "/work" },
-    // { name: "Projects", path: "/projects" },
-    { name: "Blog", path: "/posts" },
-    { name: "GuestBook", path: "/guestbook" },
+    { name: "Projects", path: "/projects" },
+    { name: "Writing", path: "/posts" },
+    { name: "Guestbook", path: "/guestbook" },
   ];
 
   return (

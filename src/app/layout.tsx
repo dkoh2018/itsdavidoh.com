@@ -5,7 +5,9 @@ import HeaderSection from "./_components/headersection";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `davidoh`,
+  title: "david oh",
+  description:
+    "data engineer, previously finance. notes on markets and systems.",
 };
 
 export default function RootLayout({

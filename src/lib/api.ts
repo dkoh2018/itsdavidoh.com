@@ -26,10 +26,8 @@ export function getAllPosts(): Post[] {
   return posts;
 }
 
-export function getRecentFive(): Post[] {
-  const slugs = getPostSlugs();
-  const posts = slugs
-    .map((slug) => getPostBySlug(slug))
-    .sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
-  return posts.slice(0,5);
+const FEATURED_POST_SLUGS = ["blog1", "blog5", "blog3"];
+
+export function getFeaturedPosts(): Post[] {
+  return FEATURED_POST_SLUGS.map((slug) => getPostBySlug(slug));
 }

@@ -50,7 +50,9 @@ const WorkExperienceItem: React.FC<WorkExperienceItemProps> = ({
               title
             )}
           </h3>
-          <p className="text-gray-600 mb-2 md:mb-4">{company}</p>
+          {company ? (
+            <p className="text-gray-600 mb-2 md:mb-4">{company}</p>
+          ) : null}
           {description.map((paragraph, index) => (
             <p key={index} className="mb-2 md:mb-4">
               {paragraph}

@@ -8,7 +8,7 @@ export default async function AllPosts() {
 
   return (
     <>
-      <Section title="all posts">
+      <Section title="writing">
         <div className="mb-4">
           <Link href={`/`} className="text-miami-blue underline">
             back to main
