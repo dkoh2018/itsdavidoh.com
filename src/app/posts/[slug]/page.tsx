@@ -12,6 +12,13 @@ interface Params {
   };
 }
 
+export async function generateStaticParams() {
+  const posts = getAllPosts();
+  return posts.map((post) => ({
+    slug: post.slug,
+  }));
+}
+
 export default async function Post({ params }: Params) {
   const post = getPostBySlug(params.slug);
 

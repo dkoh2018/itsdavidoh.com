@@ -34,7 +34,7 @@ export function LightBoardSection() {
           style={{ marginTop: "16px" }}
         >
           <LightBoard
-            text="WELCOME"
+            text="DAVID OH"
             rows={17}
             gap={1}
             lightSize={4}
