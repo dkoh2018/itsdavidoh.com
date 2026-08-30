@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
-import { GeistMono } from "geist/font/mono";
-import { ThemeProvider } from "next-themes";
-import HeaderSection from "./_components/headersection";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["100", "400", "600"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
 export const metadata: Metadata = {
-  title: `davidoh`,
+  title: "David Oh",
+  description: "David Oh — data engineering, Southern California.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({
@@ -14,23 +24,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${GeistMono.className}`}
-      suppressHydrationWarning
-    >
-      <head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
-      </head>
-      <body className="overflow-y-auto bg-darkSlate text-darkText">
-        <ThemeProvider attribute="class">
-          <HeaderSection />
-          <div className="flex-grow">{children}</div>
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={inter.variable}>
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }
