@@ -125,4 +125,4 @@ Do not name an employer. Do not mention a hospital or residency. Do not invent c
 - Do not add a logo, mark, or avatar.
 - Do not add fake device mockups or stock photography.
 - Do not keep the old CS-grad showcase (scrapers, LeetCode, calendar CLI) on the public homepage.
-- Peng Zheng’s text-a-photo → 3D diorama is not this v0. Do not build that pipeline here.
+- Peng Zheng / pengzhe.ng is not this v0. Do not add a photo grid, “last seen at”, 3D diorama, bilingual bio, Grok Bot pipeline, or a work list copied from Peng.

@@ -13,6 +13,10 @@ The live site stays at [https://itsdavidoh.com](https://itsdavidoh.com) and is o
 
 A quiet personal page for David Oh. Next.js only. Visual system is documented in `DESIGN.md` (Refero Mike Matas — ink on snow). Cloudflare, domains, and production hosting are off-limits.
 
+This is the 2026 quiet-profile register: vast white, whisper-thin name + year, one true paragraph, Mail. No buttons. No fake devices.
+
+This is not pengzhe.ng. Do not add a photo grid, “last seen at”, 3D diorama, bilingual bio, Grok Bot pipeline, or a work list copied from Peng.
+
 This is not the old CS-grad showcase. No ammo scraper, car scraper, LeetCode sheet, or calendar CLI on the public homepage.
 
 ## Local
