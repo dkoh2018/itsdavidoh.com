@@ -224,6 +224,8 @@ a {
   right: 0;
   width: 100vw;
   height: 100vh;
+  font-size: 13px;
+  line-height: 1.25;
 }
 
 .mac-peek.is-open .mac-peek__desktop {
@@ -301,6 +303,7 @@ a {
   color: #1a1a18;
   font-family: var(--font-sans);
   font-size: 13px;
+  line-height: 1;
   backdrop-filter: blur(16px);
 }
 
@@ -379,7 +382,7 @@ a {
 
 .mac-icons {
   position: absolute;
-  top: 28px;
+  top: 24px;
   right: 8px;
   z-index: 55;
   display: flex;
@@ -399,6 +402,7 @@ a {
   color: #f7f7f2;
   font-family: var(--font-sans);
   font-size: 11px;
+  line-height: 1.15;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
   white-space: nowrap;
   cursor: pointer;

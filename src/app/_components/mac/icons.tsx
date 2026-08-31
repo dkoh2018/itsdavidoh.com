@@ -175,10 +175,10 @@ export function ZenWallpaper() {
   return (
     <svg className="mac-wallpaper-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <radialGradient id="zen-base" cx="48%" cy="40%" r="72%">
-          <stop offset="0" stopColor="#c9c08a" />
-          <stop offset="0.42" stopColor="#a79d6c" />
-          <stop offset="1" stopColor="#6f6848" />
+        <radialGradient id="zen-base" cx="50%" cy="45%" r="88%">
+          <stop offset="0" stopColor="#c6bd88" />
+          <stop offset="0.55" stopColor="#a89d6a" />
+          <stop offset="1" stopColor="#8a8058" />
         </radialGradient>
         <filter id="zen-grain">
           <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" seed="7" />
@@ -186,33 +186,49 @@ export function ZenWallpaper() {
         </filter>
       </defs>
       <rect width="1600" height="1000" fill="url(#zen-base)" />
-      {Array.from({ length: 18 }, (_, i) => {
-        const r = 46 + i * 28;
+      {Array.from({ length: 16 }, (_, i) => {
+        const r = 40 + i * 30;
         return (
           <ellipse
-            key={i}
+            key={`c${i}`}
             cx="780"
             cy="430"
             rx={r * 1.15}
             ry={r * 0.82}
             fill="none"
             stroke="#5a5338"
-            strokeOpacity="0.26"
+            strokeOpacity="0.24"
             strokeWidth="3"
           />
         );
       })}
-      {Array.from({ length: 22 }, (_, i) => (
+      {Array.from({ length: 10 }, (_, i) => {
+        const r = 16 + i * 15;
+        return (
+          <ellipse
+            key={`corner${i}`}
+            cx="1505"
+            cy="72"
+            rx={r}
+            ry={r * 0.7}
+            fill="none"
+            stroke="#5a5338"
+            strokeOpacity="0.28"
+            strokeWidth="2.4"
+          />
+        );
+      })}
+      {Array.from({ length: 36 }, (_, i) => (
         <path
           key={`w${i}`}
-          d={`M-40 ${120 + i * 42} Q 400 ${90 + i * 42}, 900 ${140 + i * 38} T 1700 ${110 + i * 40}`}
+          d={`M-40 ${-10 + i * 30} Q 400 ${-40 + i * 30}, 900 ${20 + i * 28} T 1700 ${-8 + i * 30}`}
           fill="none"
           stroke="#4a442e"
-          strokeOpacity="0.16"
+          strokeOpacity="0.18"
           strokeWidth="2"
         />
       ))}
-      <rect width="1600" height="1000" filter="url(#zen-grain)" opacity="0.22" />
+      <rect width="1600" height="1000" filter="url(#zen-grain)" opacity="0.24" />
     </svg>
   );
 }
