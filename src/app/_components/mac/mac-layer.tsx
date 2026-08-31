@@ -1,0 +1,368 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { mailto, site } from "@/content/site";
+import { NowPage } from "../now-page";
+import {
+  AppleMark,
+  DriveIcon,
+  FinderIcon,
+  MailIcon,
+  NotesIcon,
+  SearchMark,
+  SiteIcon,
+} from "./icons";
+
+type AppId = "now" | "mail" | "finder" | "site";
+
+type WindowState = {
+  id: AppId;
+  title: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  z: number;
+};
+
+const MENU = ["File", "Edit", "View", "Go", "Help"] as const;
+
+const WINDOW_META: Record<AppId, { title: string; w: number; h: number; x: number; y: number }> = {
+  now: { title: "Now", w: 420, h: 340, x: 72, y: 72 },
+  mail: { title: "Mail", w: 360, h: 240, x: 220, y: 120 },
+  finder: { title: "Macintosh HD", w: 400, h: 280, x: 160, y: 96 },
+  site: { title: site.name, w: 520, h: 420, x: 40, y: 56 },
+};
+
+function formatClock(date: Date, compact: boolean) {
+  const time = date.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  if (compact) {
+    return `${date.getDate()} ${time}`;
+  }
+  return `${date.toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  })} ${time}`;
+}
+
+function clampWindow(win: WindowState, vw: number, vh: number): WindowState {
+  const w = Math.min(win.w, Math.max(280, vw - 24));
+  const h = Math.min(win.h, Math.max(180, vh - 88));
+  return {
+    ...win,
+    w,
+    h,
+    x: Math.min(Math.max(8, win.x), Math.max(8, vw - 80)),
+    y: Math.min(Math.max(28, win.y), Math.max(28, vh - 64)),
+  };
+}
+
+export function MacLayer() {
+  const [expanded, setExpanded] = useState(false);
+  const [clock, setClock] = useState<Date | null>(null);
+  const [windows, setWindows] = useState<WindowState[]>([]);
+  const [appleOpen, setAppleOpen] = useState(false);
+  const topZ = useRef(10);
+
+  useEffect(() => {
+    setClock(new Date());
+    const id = window.setInterval(() => setClock(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("os-open", expanded);
+    return () => document.documentElement.classList.remove("os-open");
+  }, [expanded]);
+
+  const openApp = useCallback((id: AppId) => {
+    setWindows((current) => {
+      const existing = current.find((win) => win.id === id);
+      topZ.current += 1;
+      if (existing) {
+        return current.map((win) => (win.id === id ? { ...win, z: topZ.current } : win));
+      }
+      const meta = WINDOW_META[id];
+      const next = clampWindow(
+        {
+          id,
+          title: meta.title,
+          x: meta.x,
+          y: meta.y,
+          w: meta.w,
+          h: meta.h,
+          z: topZ.current,
+        },
+        window.innerWidth,
+        window.innerHeight,
+      );
+      return [...current, next];
+    });
+  }, []);
+
+  const expand = useCallback(() => {
+    setExpanded(true);
+    setAppleOpen(false);
+    setWindows((current) => {
+      if (current.length > 0) return current;
+      topZ.current = 10;
+      return [
+        clampWindow(
+          { id: "now", ...WINDOW_META.now, z: 10 },
+          window.innerWidth,
+          window.innerHeight,
+        ),
+      ];
+    });
+  }, []);
+
+  const collapse = useCallback(() => {
+    setExpanded(false);
+    setAppleOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") collapse();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [expanded, collapse]);
+
+  const closeWindow = (id: AppId) => {
+    setWindows((current) => current.filter((win) => win.id !== id));
+  };
+
+  const focusWindow = (id: AppId) => {
+    topZ.current += 1;
+    setWindows((current) => current.map((win) => (win.id === id ? { ...win, z: topZ.current } : win)));
+  };
+
+  const moveWindow = (id: AppId, x: number, y: number) => {
+    setWindows((current) => current.map((win) => (win.id === id ? { ...win, x, y } : win)));
+  };
+
+  const focused = windows.reduce<WindowState | null>(
+    (top, win) => (!top || win.z > top.z ? win : top),
+    null,
+  );
+
+  const clockLabel = clock ? formatClock(clock, !expanded) : "—";
+
+  return (
+    <>
+      {!expanded && (
+        <button type="button" className="mac-widget" onClick={expand} aria-label="Open desktop">
+          <span className="mac-widget__bar">
+            <span>{clockLabel}</span>
+            <SearchMark className="mac-widget__search" />
+          </span>
+          <span className="mac-wallpaper mac-widget__desk">
+            <span className="mac-desktop-icon mac-desktop-icon--widget">
+              <DriveIcon className="mac-desktop-icon__art" />
+              <span>Macintosh HD</span>
+            </span>
+          </span>
+        </button>
+      )}
+
+      {expanded && (
+        <div className="mac-desktop" role="application" aria-label="Desktop">
+          <div className="mac-wallpaper mac-desktop__back" />
+          <header className="mac-menubar">
+            <div className="mac-menubar__left">
+              <div className="mac-apple">
+                <button
+                  type="button"
+                  className="mac-menubar__apple"
+                  aria-expanded={appleOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setAppleOpen((open) => !open)}
+                >
+                  <AppleMark className="mac-menubar__mark" />
+                </button>
+                {appleOpen && (
+                  <div className="mac-menu" role="menu">
+                    <button type="button" role="menuitem" onClick={collapse}>
+                      Back to website
+                    </button>
+                  </div>
+                )}
+              </div>
+              <span className="mac-menubar__app">{focused?.title ?? "Finder"}</span>
+              {MENU.map((item) => (
+                <span key={item} className="mac-menubar__item">
+                  {item}
+                </span>
+              ))}
+            </div>
+            <div className="mac-menubar__right">
+              <span>{clockLabel}</span>
+              <SearchMark className="mac-menubar__search" />
+            </div>
+          </header>
+
+          <div className="mac-icons" onClick={() => setAppleOpen(false)}>
+            <button type="button" className="mac-desktop-icon" onClick={() => openApp("finder")}>
+              <DriveIcon className="mac-desktop-icon__art" />
+              <span>Macintosh HD</span>
+            </button>
+            <button type="button" className="mac-desktop-icon" onClick={() => openApp("now")}>
+              <NotesIcon className="mac-desktop-icon__art" />
+              <span>Now</span>
+            </button>
+            <button type="button" className="mac-desktop-icon" onClick={() => openApp("mail")}>
+              <MailIcon className="mac-desktop-icon__art" />
+              <span>Mail</span>
+            </button>
+          </div>
+
+          {windows.map((win) => (
+            <MacWindow
+              key={win.id}
+              win={win}
+              active={focused?.id === win.id}
+              onFocus={() => focusWindow(win.id)}
+              onClose={() => closeWindow(win.id)}
+              onMove={(x, y) => moveWindow(win.id, x, y)}
+            >
+              {win.id === "now" && <NowApp />}
+              {win.id === "mail" && <MailApp />}
+              {win.id === "finder" && <FinderApp onOpen={openApp} />}
+              {win.id === "site" && <NowPage inset />}
+            </MacWindow>
+          ))}
+
+          <nav className="mac-dock" aria-label="Dock">
+            <button type="button" className="mac-dock__item" onClick={() => openApp("finder")} aria-label="Finder">
+              <FinderIcon />
+            </button>
+            <button type="button" className="mac-dock__item" onClick={() => openApp("now")} aria-label="Now">
+              <NotesIcon />
+            </button>
+            <button type="button" className="mac-dock__item" onClick={() => openApp("mail")} aria-label="Mail">
+              <MailIcon />
+            </button>
+            <button type="button" className="mac-dock__item" onClick={() => openApp("site")} aria-label="Website">
+              <SiteIcon />
+            </button>
+            <span className="mac-dock__rule" />
+            <button type="button" className="mac-dock__text" onClick={collapse}>
+              Website
+            </button>
+          </nav>
+        </div>
+      )}
+    </>
+  );
+}
+
+function NowApp() {
+  return (
+    <div className="mac-app mac-app--now">
+      <h2>{site.updated}</h2>
+      <p>{site.now}</p>
+    </div>
+  );
+}
+
+function MailApp() {
+  return (
+    <div className="mac-app mac-app--mail">
+      <p>Write to {site.name}.</p>
+      <a className="mac-app__button" href={mailto}>
+        {site.email}
+      </a>
+    </div>
+  );
+}
+
+function FinderApp({ onOpen }: { onOpen: (id: AppId) => void }) {
+  return (
+    <div className="mac-app mac-app--finder">
+      <p className="mac-app__hint">A folder. Change it later.</p>
+      <ul>
+        <li>
+          <button type="button" onClick={() => onOpen("now")}>
+            Now
+          </button>
+        </li>
+        <li>
+          <button type="button" onClick={() => onOpen("mail")}>
+            Mail
+          </button>
+        </li>
+        <li>
+          <button type="button" onClick={() => onOpen("site")}>
+            {site.name}
+          </button>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+function MacWindow({
+  win,
+  active,
+  onFocus,
+  onClose,
+  onMove,
+  children,
+}: {
+  win: WindowState;
+  active: boolean;
+  onFocus: () => void;
+  onClose: () => void;
+  onMove: (x: number, y: number) => void;
+  children: ReactNode;
+}) {
+  const drag = useRef<{ dx: number; dy: number } | null>(null);
+
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest("button")) return;
+    onFocus();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = { dx: event.clientX - win.x, dy: event.clientY - win.y };
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (!drag.current) return;
+    onMove(event.clientX - drag.current.dx, event.clientY - drag.current.dy);
+  };
+
+  const onPointerUp = () => {
+    drag.current = null;
+  };
+
+  return (
+    <section
+      className={`mac-window${active ? " is-active" : ""}`}
+      style={{
+        width: win.w,
+        height: win.h,
+        transform: `translate(${win.x}px, ${win.y}px)`,
+        zIndex: win.z,
+      }}
+      onMouseDown={onFocus}
+      role="dialog"
+      aria-label={win.title}
+    >
+      <header
+        className="mac-window__bar"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+      >
+        <button type="button" className="mac-window__close" aria-label={`Close ${win.title}`} onClick={onClose} />
+        <span className="mac-window__title">{win.title}</span>
+      </header>
+      <div className="mac-window__body">{children}</div>
+    </section>
+  );
+}
