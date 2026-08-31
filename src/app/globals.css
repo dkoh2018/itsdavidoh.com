@@ -550,7 +550,8 @@ a {
   cursor: pointer;
 }
 
-.mac-window--device {
+.mac-window--device,
+.mac-window--device.is-active {
   overflow: visible;
   border: 0;
   border-radius: 0;
@@ -569,16 +570,19 @@ a {
   flex-direction: column;
   width: 248px;
   height: 430px;
-  padding: 26px 22px 28px;
+  padding: 28px 22px 26px;
+  border: 1px solid #b0b0aa;
   border-radius: 44px;
   background:
-    linear-gradient(165deg, #ffffff 0%, #f4f4f0 36%, #e4e4de 70%, #c8c8c2 100%);
+    linear-gradient(165deg, #ffffff 0%, #f7f7f3 28%, #ecece6 62%, #cfcfc8 100%);
+  font-size: 12px;
+  line-height: 1.2;
   box-shadow:
-    0 28px 48px rgba(0, 0, 0, 0.38),
+    0 32px 54px rgba(0, 0, 0, 0.42),
     0 2px 0 #fff inset,
-    8px 0 18px rgba(0, 0, 0, 0.1) inset,
-    -6px 0 12px rgba(255, 255, 255, 0.55) inset,
-    0 18px 28px rgba(0, 0, 0, 0.12) inset;
+    10px 0 20px rgba(0, 0, 0, 0.12) inset,
+    -7px 0 14px rgba(255, 255, 255, 0.65) inset,
+    0 22px 30px rgba(0, 0, 0, 0.14) inset;
 }
 
 .ipod-device::before {
@@ -647,24 +651,29 @@ a {
 }
 
 .ipod-device__bezel {
-  height: 38%;
-  padding: 8px;
+  flex: 0 0 42%;
+  height: 42%;
+  padding: 7px;
+  overflow: hidden;
   border-radius: 10px;
   background: linear-gradient(#2c2c2a, #111110);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 5px 10px rgba(0, 0, 0, 0.55);
+    inset 0 6px 12px rgba(0, 0, 0, 0.62);
 }
 
 .ipod-device__lcd {
   height: 100%;
-  padding: 10px 12px;
+  overflow: hidden;
+  padding: 8px 10px;
   border-radius: 4px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 28%),
-    linear-gradient(#8fb584, #4e6a46);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 30%),
+    linear-gradient(#9fc894, #5a7850);
   color: #142016;
   font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.25;
   box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.22);
 }
 
@@ -676,37 +685,37 @@ a {
 }
 
 .ipod-device__now {
-  margin: 10px 0 0;
-  font-size: 9px;
+  margin: 8px 0 0;
+  font-size: 8px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.7;
 }
 
 .ipod-device__track {
-  margin: 8px 0 0;
-  font-size: 15px;
+  margin: 6px 0 0;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .ipod-device__meta {
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: 3px 0 0;
+  font-size: 11px;
 }
 
 .ipod-device__wheel {
   position: relative;
   width: 176px;
   height: 176px;
-  margin: auto auto 4px;
+  margin: auto auto 2px;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 36%, #f7f7f3, #cfcfca 58%, #a8a8a2);
+    radial-gradient(circle at 50% 32%, #e8e8e2, #c2c2bc 54%, #8e8e88);
   box-shadow:
     0 1px 0 #fff,
-    inset 0 8px 16px rgba(0, 0, 0, 0.22),
-    inset 0 -3px 6px rgba(255, 255, 255, 0.35),
-    0 10px 18px rgba(0, 0, 0, 0.16);
+    inset 0 10px 18px rgba(0, 0, 0, 0.28),
+    inset 0 -3px 6px rgba(255, 255, 255, 0.28),
+    0 12px 20px rgba(0, 0, 0, 0.18);
 }
 
 .ipod-device__hub {
