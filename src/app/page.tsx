@@ -1,11 +1,5 @@
-import { MacLayer } from "./_components/mac/mac-layer";
-import { NowPage } from "./_components/now-page";
+import { HomeClient } from "./_components/home-client";
 
 export default function Home() {
-  return (
-    <>
-      <NowPage />
-      <MacLayer />
-    </>
-  );
+  return <HomeClient />;
 }
