@@ -120,6 +120,10 @@ a {
   margin: 0;
 }
 
+.site__head {
+  text-decoration: none;
+}
+
 .site__link {
   appearance: none;
   padding: 0;

@@ -34,7 +34,9 @@ export function NowPage({ inset = false, onOpenDesktop }: NowPageProps) {
               </a>
             </p>
           </div>
-          <div />
+          <div>
+            <p className="site__row site__head">Now</p>
+          </div>
         </footer>
       </section>
     </main>
