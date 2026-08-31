@@ -37,20 +37,20 @@ const WINDOW_META: Record<AppId, { title: string; w: number; h: number; x: numbe
   ipod: { title: "iPod", w: 252, h: 438, x: 168, y: 56 },
 };
 
-function formatClock(date: Date, compact: boolean) {
+function formatClock(date: Date) {
   const time = date.toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
   });
-  if (compact) {
-    return time;
-  }
-  return `${date.toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  })} ${time}`;
+  return `${date.getDate()} ${time}`;
 }
+
+const DOCK: { id: AppId; label: string; Icon: typeof FinderIcon }[] = [
+  { id: "finder", label: "Finder", Icon: FinderIcon },
+  { id: "now", label: "Now", Icon: NotesIcon },
+  { id: "mail", label: "Mail", Icon: MailIcon },
+  { id: "ipod", label: "iPod", Icon: IpodIcon },
+];
 
 function clampWindow(win: WindowState, vw: number, vh: number): WindowState {
   const minW = win.id === "ipod" ? 200 : 260;
@@ -149,74 +149,67 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
     null,
   );
 
-  const clockLabel = clock ? formatClock(clock, !open) : "—";
+  const clockLabel = clock ? formatClock(clock) : "—";
 
   return (
     <div className={`mac-peek${open ? " is-open" : ""}`}>
-      <div className="mac-peek__stage" role={open ? "application" : undefined} aria-label={open ? "Desktop" : undefined}>
-        <div className="mac-peek__desk">
-          <ZenWallpaper />
-        </div>
-        <header className="mac-menubar">
-          <div className="mac-menubar__left">
-            {open && (
-              <>
-                <div className="mac-apple">
-                  <button
-                    type="button"
-                    className="mac-menubar__apple"
-                    aria-expanded={appleOpen}
-                    aria-haspopup="menu"
-                    onClick={() => setAppleOpen((value) => !value)}
-                  >
-                    <AppleMark className="mac-menubar__mark" />
-                  </button>
-                  {appleOpen && (
-                    <div className="mac-menu" role="menu">
-                      <button type="button" role="menuitem" onClick={onClose}>
-                        Back to website
-                      </button>
-                    </div>
-                  )}
-                </div>
-                <span className="mac-menubar__app">{focused?.title ?? "Finder"}</span>
-                {MENU.map((item) => (
-                  <span key={item} className="mac-menubar__item">
-                    {item}
-                  </span>
-                ))}
-              </>
-            )}
+      <div className="mac-peek__port">
+        <div
+          className="mac-peek__desktop"
+          role="application"
+          aria-label="Desktop"
+          aria-hidden={!open}
+        >
+          <div className="mac-peek__desk">
+            <ZenWallpaper />
           </div>
-          <div className="mac-menubar__right">
-            {open && <span className="mac-menubar__dots">···</span>}
-            {open && <VolumeMark className="mac-menubar__search" />}
-            <span>{clockLabel}</span>
-            <SearchMark className="mac-menubar__search" />
+          <header className="mac-menubar">
+            <div className="mac-menubar__left">
+              <div className="mac-apple">
+                <button
+                  type="button"
+                  className="mac-menubar__apple"
+                  aria-expanded={appleOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setAppleOpen((value) => !value)}
+                >
+                  <AppleMark className="mac-menubar__mark" />
+                </button>
+                {appleOpen && (
+                  <div className="mac-menu" role="menu">
+                    <button type="button" role="menuitem" onClick={onClose}>
+                      Back to website
+                    </button>
+                  </div>
+                )}
+              </div>
+              <span className="mac-menubar__app">{focused?.title ?? "Finder"}</span>
+              {MENU.map((item) => (
+                <span key={item} className="mac-menubar__item">
+                  {item}
+                </span>
+              ))}
+            </div>
+            <div className="mac-menubar__right">
+              <span className="mac-menubar__dots">···</span>
+              <VolumeMark className="mac-menubar__search" />
+              <span>{clockLabel}</span>
+              <SearchMark className="mac-menubar__search" />
+            </div>
+          </header>
+
+          <div className="mac-icons" onClick={() => setAppleOpen(false)}>
+            <button type="button" className="mac-desktop-icon" onClick={() => openApp("finder")}>
+              <DriveIcon className="mac-desktop-icon__art" />
+              <span>Macintosh HD</span>
+            </button>
+            <button type="button" className="mac-desktop-icon" onClick={() => openApp("ipod")}>
+              <IpodIcon className="mac-desktop-icon__art" />
+              <span>iPod</span>
+            </button>
           </div>
-        </header>
 
-        <div className="mac-icons" onClick={() => setAppleOpen(false)}>
-          <button
-            type="button"
-            className="mac-desktop-icon"
-            onClick={open ? () => openApp("finder") : onOpen}
-          >
-            <DriveIcon className="mac-desktop-icon__art" />
-            <span>Macintosh HD</span>
-          </button>
-          <button
-            type="button"
-            className="mac-desktop-icon mac-desktop-icon--ipod"
-            onClick={open ? () => openApp("ipod") : onOpen}
-          >
-            <IpodIcon className="mac-desktop-icon__art" />
-            <span>iPod</span>
-          </button>
-        </div>
-
-        {open &&
-          windows.map((win) => (
+          {windows.map((win) => (
             <MacWindow
               key={win.id}
               win={win}
@@ -233,22 +226,21 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
             </MacWindow>
           ))}
 
-        {open && (
           <nav className="mac-dock" aria-label="Dock">
-            <button type="button" className="mac-dock__item" onClick={() => openApp("finder")} aria-label="Finder">
-              <FinderIcon />
-            </button>
-            <button type="button" className="mac-dock__item" onClick={() => openApp("now")} aria-label="Now">
-              <NotesIcon />
-            </button>
-            <button type="button" className="mac-dock__item" onClick={() => openApp("mail")} aria-label="Mail">
-              <MailIcon />
-            </button>
-            <button type="button" className="mac-dock__item" onClick={() => openApp("ipod")} aria-label="iPod">
-              <IpodIcon />
-            </button>
+            <div className="mac-dock__shelf">
+              {DOCK.map(({ id, label, Icon }) => (
+                <button key={id} type="button" className="mac-dock__item" onClick={() => openApp(id)} aria-label={label}>
+                  <span className="mac-dock__face">
+                    <Icon />
+                  </span>
+                  <span className="mac-dock__mirror" aria-hidden="true">
+                    <Icon />
+                  </span>
+                </button>
+              ))}
+            </div>
           </nav>
-        )}
+        </div>
       </div>
 
       {!open && (
@@ -389,7 +381,11 @@ function MacWindow({
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
         >
-          <button type="button" className="mac-window__close" aria-label={`Close ${win.title}`} onClick={onClose} />
+          <span className="mac-window__jewels">
+            <button type="button" className="mac-window__jewel mac-window__jewel--close" aria-label={`Close ${win.title}`} onClick={onClose} />
+            <span className="mac-window__jewel mac-window__jewel--min" />
+            <span className="mac-window__jewel mac-window__jewel--zoom" />
+          </span>
           <span className="mac-window__title">{win.title}</span>
         </header>
       )}
