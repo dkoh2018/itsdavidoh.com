@@ -66,21 +66,53 @@ export function IpodIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}-body`} x1="0" x2="0" y1="0" y2="1">
+        <linearGradient id={`${id}-shell`} x1="0.2" x2="0.9" y1="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#d8d8d4" />
+          <stop offset="0.38" stopColor="#f3f3f0" />
+          <stop offset="0.72" stopColor="#dcdcd6" />
+          <stop offset="1" stopColor="#b4b4ae" />
+        </linearGradient>
+        <linearGradient id={`${id}-edge`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#d8d8d2" />
+          <stop offset="1" stopColor="#8e8e88" />
+        </linearGradient>
+        <linearGradient id={`${id}-wheel`} x1="0.3" x2="0.7" y1="0" y2="1">
+          <stop offset="0" stopColor="#f0f0ec" />
+          <stop offset="0.55" stopColor="#d0d0ca" />
+          <stop offset="1" stopColor="#a8a8a2" />
+        </linearGradient>
+        <radialGradient id={`${id}-lcd`} cx="50%" cy="28%" r="78%">
+          <stop offset="0" stopColor="#b7d0a6" />
+          <stop offset="1" stopColor="#5f7a52" />
+        </radialGradient>
+        <linearGradient id={`${id}-gloss`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <ellipse cx="32" cy="58" rx="10" ry="2.4" fill="#000" opacity="0.16" />
-      <rect x="20" y="4" width="24" height="54" rx="5" fill={`url(#${id}-body)`} stroke="#b8b8b4" strokeWidth="1" />
-      <rect x="23" y="8" width="18" height="16" rx="1.5" fill="#1c1c1a" />
-      <rect x="24" y="9.5" width="16" height="7" rx="0.6" fill="#8ea89a" />
-      <circle cx="32" cy="40" r="10" fill="#ecece8" stroke="#c8c8c4" />
-      <circle cx="32" cy="40" r="3.4" fill="#f7f7f4" stroke="#c0c0bc" />
-      <circle cx="32" cy="32.6" r="0.8" fill="#8a8a86" />
-      <circle cx="32" cy="47.4" r="0.8" fill="#8a8a86" />
-      <circle cx="24.6" cy="40" r="0.8" fill="#8a8a86" />
-      <circle cx="39.4" cy="40" r="0.8" fill="#8a8a86" />
+      <ellipse cx="32" cy="60" rx="16" ry="2.6" fill="#000" opacity="0.22" />
+      <rect x="15.5" y="5.4" width="35" height="54.2" rx="8" fill={`url(#${id}-edge)`} />
+      <rect x="13.5" y="3.2" width="35" height="54.2" rx="8" fill={`url(#${id}-shell)`} stroke="#c8c8c2" strokeWidth="0.4" />
+      <path
+        d="M16.4 11c0-4.4 3.4-7.2 8.2-7.2h13.4c4.6 0 8 2.6 8 7 0 5.6-5.2 9.4-14.8 9.4S16.4 16.6 16.4 11z"
+        fill={`url(#${id}-gloss)`}
+      />
+      <path d="M15.4 14c.2-6 4.2-9.4 9.4-9.4" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" opacity="0.7" />
+      <rect x="18.2" y="8.4" width="25.6" height="16.6" rx="2.2" fill="#1c1c1a" />
+      <rect x="19.4" y="9.6" width="23.2" height="14" rx="1.3" fill={`url(#${id}-lcd)`} />
+      <path d="M21.2 13.4h10.6M21.2 16.2h14M21.2 19h8" stroke="#2d3f28" strokeWidth="0.7" strokeLinecap="round" opacity="0.35" />
+      <circle cx="32" cy="41.4" r="12.2" fill="#9d9d97" opacity="0.35" />
+      <circle cx="32" cy="40.6" r="11.6" fill={`url(#${id}-wheel)`} />
+      <circle cx="32" cy="40.6" r="11.6" fill="none" stroke="#fff" strokeWidth="0.7" opacity="0.45" />
+      <circle cx="32" cy="40.6" r="10.4" fill="none" stroke="#000" strokeOpacity="0.16" strokeWidth="1.6" />
+      <circle cx="32" cy="40.6" r="4.5" fill="#f7f7f3" stroke="#b8b8b2" strokeWidth="0.6" />
+      <circle cx="32" cy="39.4" r="3.1" fill="#fff" opacity="0.5" />
+      <text x="32" y="32.2" textAnchor="middle" fontSize="3.2" fill="#6e6e68" fontFamily="Helvetica, Arial, sans-serif">
+        MENU
+      </text>
+      <polygon points="22.2,40.6 24.4,39.2 24.4,42" fill="#6e6e68" />
+      <polygon points="41.8,40.6 39.6,39.2 39.6,42" fill="#6e6e68" />
+      <polygon points="32,49.6 30.6,47.4 33.4,47.4" fill="#6e6e68" />
     </svg>
   );
 }
@@ -143,13 +175,13 @@ export function ZenWallpaper() {
   return (
     <svg className="mac-wallpaper-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <radialGradient id="zen-base" cx="48%" cy="42%" r="70%">
-          <stop offset="0" stopColor="#8a8d70" />
-          <stop offset="0.45" stopColor="#6e7358" />
-          <stop offset="1" stopColor="#4a4e3c" />
+        <radialGradient id="zen-base" cx="48%" cy="40%" r="72%">
+          <stop offset="0" stopColor="#c9c08a" />
+          <stop offset="0.42" stopColor="#a79d6c" />
+          <stop offset="1" stopColor="#6f6848" />
         </radialGradient>
         <filter id="zen-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" seed="7" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" seed="7" />
           <feColorMatrix type="saturate" values="0" />
         </filter>
       </defs>
@@ -164,8 +196,8 @@ export function ZenWallpaper() {
             rx={r * 1.15}
             ry={r * 0.82}
             fill="none"
-            stroke="#3f4334"
-            strokeOpacity="0.28"
+            stroke="#5a5338"
+            strokeOpacity="0.26"
             strokeWidth="3"
           />
         );
@@ -175,12 +207,12 @@ export function ZenWallpaper() {
           key={`w${i}`}
           d={`M-40 ${120 + i * 42} Q 400 ${90 + i * 42}, 900 ${140 + i * 38} T 1700 ${110 + i * 40}`}
           fill="none"
-          stroke="#2f3328"
-          strokeOpacity="0.14"
+          stroke="#4a442e"
+          strokeOpacity="0.16"
           strokeWidth="2"
         />
       ))}
-      <rect width="1600" height="1000" filter="url(#zen-grain)" opacity="0.28" />
+      <rect width="1600" height="1000" filter="url(#zen-grain)" opacity="0.22" />
     </svg>
   );
 }

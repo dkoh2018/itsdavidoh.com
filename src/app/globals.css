@@ -175,7 +175,7 @@ a {
 .mac-peek__desk {
   position: absolute;
   inset: 0;
-  background: #5c614a;
+  background: #8a8458;
 }
 
 .mac-wallpaper-svg {
@@ -197,27 +197,42 @@ a {
 
 .mac-peek__stage {
   position: absolute;
-  inset: 0;
+  top: 8px;
+  right: 8px;
+  width: 100px;
+  height: 100px;
   overflow: hidden;
-  clip-path: polygon(calc(100% - 100px) 0, 100% 0, 100% 100px, calc(100% - 100px) 100px);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(0, 0, 0, 0.16);
 }
 
 .mac-peek.is-open .mac-peek__stage {
-  clip-path: none;
+  inset: 0;
+  top: 0;
+  right: 0;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   pointer-events: auto;
 }
 
 .mac-peek__hit {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 8px;
+  right: 8px;
   z-index: 45;
   width: 100px;
   height: 100px;
   padding: 0;
   border: 0;
+  border-radius: 8px;
   background: none;
-  box-shadow: inset 6px -6px 10px rgba(0, 0, 0, 0.18);
   cursor: pointer;
   pointer-events: auto;
 }
@@ -348,6 +363,47 @@ a {
   color: #fff;
 }
 
+.mac-peek:not(.is-open) .mac-menubar {
+  height: 18px;
+  padding: 0 6px;
+  font-size: 9px;
+}
+
+.mac-peek:not(.is-open) .mac-menubar__left {
+  display: none;
+}
+
+.mac-peek:not(.is-open) .mac-menubar__right {
+  gap: 5px;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.mac-peek:not(.is-open) .mac-menubar__search {
+  width: 9px;
+  height: 9px;
+}
+
+.mac-peek:not(.is-open) .mac-icons {
+  top: 22px;
+  right: 0;
+  left: 0;
+  align-items: center;
+}
+
+.mac-peek:not(.is-open) .mac-desktop-icon {
+  width: auto;
+}
+
+.mac-peek:not(.is-open) .mac-desktop-icon__art {
+  width: 42px;
+  height: 42px;
+}
+
+.mac-peek:not(.is-open) .mac-desktop-icon--ipod {
+  display: none;
+}
+
 .mac-icons {
   position: absolute;
   top: 32px;
@@ -371,12 +427,13 @@ a {
   font-family: var(--font-sans);
   font-size: 11px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .mac-desktop-icon__art {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
 }
 
@@ -493,105 +550,213 @@ a {
   cursor: pointer;
 }
 
-.mac-window--ipod {
-  background: linear-gradient(#f4f4f0, #c8c8c4);
+.mac-window--device {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
-.mac-window--ipod .mac-window__body {
-  background: transparent;
-  overflow: hidden;
+.mac-window--device .mac-window__body {
+  overflow: visible;
+  background: none;
 }
 
-.ipod {
+.ipod-device {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  height: 100%;
-  padding: 18px 18px 22px;
-  background: linear-gradient(#f7f7f4, #d0d0cc);
+  width: 248px;
+  height: 430px;
+  padding: 26px 22px 28px;
+  border-radius: 44px;
+  background:
+    linear-gradient(165deg, #ffffff 0%, #f4f4f0 36%, #e4e4de 70%, #c8c8c2 100%);
+  box-shadow:
+    0 28px 48px rgba(0, 0, 0, 0.38),
+    0 2px 0 #fff inset,
+    8px 0 18px rgba(0, 0, 0, 0.1) inset,
+    -6px 0 12px rgba(255, 255, 255, 0.55) inset,
+    0 18px 28px rgba(0, 0, 0, 0.12) inset;
 }
 
-.ipod__screen {
-  width: 100%;
+.ipod-device::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: 46px;
+  background: linear-gradient(180deg, #f2f2ee, #9a9a94);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.28);
+}
+
+.ipod-device::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  width: 54px;
+  height: 90px;
+  border-radius: 40px 10px 80px 20px;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.ipod-device__jack,
+.ipod-device__hold {
+  position: absolute;
+  top: 7px;
+  height: 6px;
+  border-radius: 3px;
+  background: #2a2a28;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.ipod-device__jack {
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+}
+
+.ipod-device__hold {
+  right: 38px;
+  width: 18px;
+  background: linear-gradient(#d0d0ca, #8a8a84);
+}
+
+.ipod-device__close {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid #8a3a2e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb0a0, #e36a56 55%, #a83a2e);
+  cursor: pointer;
+}
+
+.ipod-device__face {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ipod-device__bezel {
   height: 38%;
-  padding: 12px;
-  border-radius: 6px;
-  background: linear-gradient(#2a3a32, #0e1612);
-  color: #c6e0c0;
-  font-family: var(--font-mono);
+  padding: 8px;
+  border-radius: 10px;
+  background: linear-gradient(#2c2c2a, #111110);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 5px 10px rgba(0, 0, 0, 0.55);
 }
 
-.ipod__title {
-  margin: 0 0 10px;
+.ipod-device__lcd {
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 28%),
+    linear-gradient(#8fb584, #4e6a46);
+  color: #142016;
+  font-family: var(--font-mono);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.22);
+}
+
+.ipod-device__title {
+  margin: 0;
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ipod-device__now {
+  margin: 10px 0 0;
+  font-size: 9px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.7;
 }
 
-.ipod__track {
-  margin: 0;
+.ipod-device__track {
+  margin: 8px 0 0;
   font-size: 15px;
+  font-weight: 700;
 }
 
-.ipod__meta {
-  margin: 6px 0 0;
+.ipod-device__meta {
+  margin: 4px 0 0;
   font-size: 12px;
-  opacity: 0.8;
 }
 
-.ipod__wheel {
+.ipod-device__wheel {
   position: relative;
-  width: 168px;
-  height: 168px;
-  margin-top: auto;
+  width: 176px;
+  height: 176px;
+  margin: auto auto 4px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #f4f4f0, #c4c4c0);
-  box-shadow: inset 0 1px 0 #fff, 0 6px 14px rgba(0, 0, 0, 0.18);
+  background:
+    radial-gradient(circle at 50% 36%, #f7f7f3, #cfcfca 58%, #a8a8a2);
+  box-shadow:
+    0 1px 0 #fff,
+    inset 0 8px 16px rgba(0, 0, 0, 0.22),
+    inset 0 -3px 6px rgba(255, 255, 255, 0.35),
+    0 10px 18px rgba(0, 0, 0, 0.16);
 }
 
-.ipod__hub {
+.ipod-device__hub {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: linear-gradient(#fff, #ddd);
-  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(#ffffff, #e4e4de);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 #fff,
+    inset 0 -3px 4px rgba(0, 0, 0, 0.12);
   transform: translate(-50%, -50%);
 }
 
-.ipod__mark {
+.ipod-device__lab {
   position: absolute;
-  font-size: 10px;
-  letter-spacing: 0.04em;
   color: #6a6a66;
-  text-transform: lowercase;
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
 }
 
-.ipod__mark--n {
+.ipod-device__lab--n {
   top: 16px;
   left: 50%;
+  font-size: 10px;
+  font-weight: 700;
   transform: translateX(-50%);
 }
 
-.ipod__mark--s {
+.ipod-device__lab--s {
   bottom: 18px;
   left: 50%;
-  transform: translateX(-50%);
   font-size: 13px;
+  transform: translateX(-50%);
 }
 
-.ipod__mark--w {
+.ipod-device__lab--w {
   top: 50%;
   left: 16px;
+  font-size: 12px;
   transform: translateY(-50%);
 }
 
-.ipod__mark--e {
+.ipod-device__lab--e {
   top: 50%;
   right: 16px;
+  font-size: 12px;
   transform: translateY(-50%);
 }
 
@@ -630,13 +795,10 @@ a {
 }
 
 @media (max-width: 768px) {
-  .mac-peek__stage {
-    clip-path: polygon(calc(100% - 80px) 0, 100% 0, 100% 80px, calc(100% - 80px) 80px);
-  }
-
+  .mac-peek__stage,
   .mac-peek__hit {
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
   }
 
   .mac-menubar__item {

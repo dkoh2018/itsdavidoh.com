@@ -34,7 +34,7 @@ const WINDOW_META: Record<AppId, { title: string; w: number; h: number; x: numbe
   mail: { title: "Mail", w: 360, h: 240, x: 220, y: 120 },
   finder: { title: "Macintosh HD", w: 400, h: 280, x: 160, y: 96 },
   site: { title: site.name, w: 520, h: 420, x: 40, y: 56 },
-  ipod: { title: "iPod", w: 280, h: 520, x: 180, y: 64 },
+  ipod: { title: "iPod", w: 252, h: 438, x: 168, y: 56 },
 };
 
 function formatClock(date: Date, compact: boolean) {
@@ -43,7 +43,7 @@ function formatClock(date: Date, compact: boolean) {
     minute: "2-digit",
   });
   if (compact) {
-    return `${date.getDate()} ${time}`;
+    return time;
   }
   return `${date.toLocaleDateString("en-US", {
     weekday: "short",
@@ -53,8 +53,10 @@ function formatClock(date: Date, compact: boolean) {
 }
 
 function clampWindow(win: WindowState, vw: number, vh: number): WindowState {
-  const w = Math.min(win.w, Math.max(260, vw - 24));
-  const h = Math.min(win.h, Math.max(180, vh - 88));
+  const minW = win.id === "ipod" ? 200 : 260;
+  const minH = win.id === "ipod" ? 360 : 180;
+  const w = Math.min(win.w, Math.max(minW, Math.min(win.w, vw - 24)));
+  const h = Math.min(win.h, Math.max(minH, Math.min(win.h, vh - 88)));
   return {
     ...win,
     w,
@@ -205,7 +207,7 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
           </button>
           <button
             type="button"
-            className="mac-desktop-icon"
+            className="mac-desktop-icon mac-desktop-icon--ipod"
             onClick={open ? () => openApp("ipod") : onOpen}
           >
             <IpodIcon className="mac-desktop-icon__art" />
@@ -227,7 +229,7 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
               {win.id === "mail" && <MailApp />}
               {win.id === "finder" && <FinderApp onOpen={openApp} />}
               {win.id === "site" && <NowPage inset />}
-              {win.id === "ipod" && <IpodApp />}
+              {win.id === "ipod" && <IpodApp onClose={() => closeWindow("ipod")} />}
             </MacWindow>
           ))}
 
@@ -302,20 +304,28 @@ function FinderApp({ onOpen }: { onOpen: (id: AppId) => void }) {
   );
 }
 
-function IpodApp() {
+function IpodApp({ onClose }: { onClose: () => void }) {
   return (
-    <div className="ipod">
-      <div className="ipod__screen">
-        <p className="ipod__title">iPod</p>
-        <p className="ipod__track">Still finding</p>
-        <p className="ipod__meta">the new place.</p>
-      </div>
-      <div className="ipod__wheel" aria-hidden="true">
-        <span className="ipod__mark ipod__mark--n">menu</span>
-        <span className="ipod__mark ipod__mark--w">⏮</span>
-        <span className="ipod__mark ipod__mark--e">⏭</span>
-        <span className="ipod__mark ipod__mark--s">⏯</span>
-        <span className="ipod__hub" />
+    <div className="ipod-device">
+      <span className="ipod-device__jack" aria-hidden="true" />
+      <span className="ipod-device__hold" aria-hidden="true" />
+      <button type="button" className="ipod-device__close" aria-label="Close iPod" onClick={onClose} />
+      <div className="ipod-device__face">
+        <div className="ipod-device__bezel">
+          <div className="ipod-device__lcd">
+            <p className="ipod-device__title">iPod</p>
+            <p className="ipod-device__now">Now Playing</p>
+            <p className="ipod-device__track">Still finding</p>
+            <p className="ipod-device__meta">the new place.</p>
+          </div>
+        </div>
+        <div className="ipod-device__wheel" aria-hidden="true">
+          <span className="ipod-device__lab ipod-device__lab--n">MENU</span>
+          <span className="ipod-device__lab ipod-device__lab--w">⏮</span>
+          <span className="ipod-device__lab ipod-device__lab--e">⏭</span>
+          <span className="ipod-device__lab ipod-device__lab--s">▶</span>
+          <span className="ipod-device__hub" />
+        </div>
       </div>
     </div>
   );
@@ -338,6 +348,8 @@ function MacWindow({
 }) {
   const drag = useRef<{ dx: number; dy: number } | null>(null);
 
+  const chrome = win.id !== "ipod";
+
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     if ((event.target as HTMLElement).closest("button")) return;
     onFocus();
@@ -356,7 +368,7 @@ function MacWindow({
 
   return (
     <section
-      className={`mac-window${active ? " is-active" : ""}${win.id === "ipod" ? " mac-window--ipod" : ""}`}
+      className={`mac-window${active ? " is-active" : ""}${win.id === "ipod" ? " mac-window--device" : ""}`}
       style={{
         width: win.w,
         height: win.h,
@@ -364,18 +376,23 @@ function MacWindow({
         zIndex: win.z,
       }}
       onMouseDown={onFocus}
+      onPointerDown={chrome ? undefined : onPointerDown}
+      onPointerMove={chrome ? undefined : onPointerMove}
+      onPointerUp={chrome ? undefined : onPointerUp}
       role="dialog"
       aria-label={win.title}
     >
-      <header
-        className="mac-window__bar"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-      >
-        <button type="button" className="mac-window__close" aria-label={`Close ${win.title}`} onClick={onClose} />
-        <span className="mac-window__title">{win.title}</span>
-      </header>
+      {chrome && (
+        <header
+          className="mac-window__bar"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+        >
+          <button type="button" className="mac-window__close" aria-label={`Close ${win.title}`} onClick={onClose} />
+          <span className="mac-window__title">{win.title}</span>
+        </header>
+      )}
       <div className="mac-window__body">{children}</div>
     </section>
   );
