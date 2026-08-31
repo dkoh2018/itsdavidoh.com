@@ -7,13 +7,15 @@ import {
   AppleMark,
   DriveIcon,
   FinderIcon,
+  IpodIcon,
   MailIcon,
   NotesIcon,
   SearchMark,
-  SiteIcon,
+  VolumeMark,
+  ZenWallpaper,
 } from "./icons";
 
-type AppId = "now" | "mail" | "finder" | "site";
+type AppId = "now" | "mail" | "finder" | "site" | "ipod";
 
 type WindowState = {
   id: AppId;
@@ -32,6 +34,7 @@ const WINDOW_META: Record<AppId, { title: string; w: number; h: number; x: numbe
   mail: { title: "Mail", w: 360, h: 240, x: 220, y: 120 },
   finder: { title: "Macintosh HD", w: 400, h: 280, x: 160, y: 96 },
   site: { title: site.name, w: 520, h: 420, x: 40, y: 56 },
+  ipod: { title: "iPod", w: 280, h: 520, x: 180, y: 64 },
 };
 
 function formatClock(date: Date, compact: boolean) {
@@ -50,7 +53,7 @@ function formatClock(date: Date, compact: boolean) {
 }
 
 function clampWindow(win: WindowState, vw: number, vh: number): WindowState {
-  const w = Math.min(win.w, Math.max(280, vw - 24));
+  const w = Math.min(win.w, Math.max(260, vw - 24));
   const h = Math.min(win.h, Math.max(180, vh - 88));
   return {
     ...win,
@@ -72,7 +75,6 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
   const [windows, setWindows] = useState<WindowState[]>([]);
   const [appleOpen, setAppleOpen] = useState(false);
   const topZ = useRef(10);
-  const didInit = useRef(false);
 
   useEffect(() => {
     setClock(new Date());
@@ -114,19 +116,8 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
 
   useEffect(() => {
     if (!open) {
-      didInit.current = false;
       setAppleOpen(false);
-      return;
     }
-    if (didInit.current) return;
-    didInit.current = true;
-    setWindows((current) => {
-      if (current.length > 0) return current;
-      topZ.current = 10;
-      return [
-        clampWindow({ id: "now", ...WINDOW_META.now, z: 10 }, window.innerWidth, window.innerHeight),
-      ];
-    });
   }, [open]);
 
   useEffect(() => {
@@ -161,7 +152,9 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
   return (
     <div className={`mac-peek${open ? " is-open" : ""}`}>
       <div className="mac-peek__stage" role={open ? "application" : undefined} aria-label={open ? "Desktop" : undefined}>
-        <div className="mac-wallpaper mac-peek__desk" />
+        <div className="mac-peek__desk">
+          <ZenWallpaper />
+        </div>
         <header className="mac-menubar">
           <div className="mac-menubar__left">
             {open && (
@@ -194,6 +187,8 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
             )}
           </div>
           <div className="mac-menubar__right">
+            {open && <span className="mac-menubar__dots">···</span>}
+            {open && <VolumeMark className="mac-menubar__search" />}
             <span>{clockLabel}</span>
             <SearchMark className="mac-menubar__search" />
           </div>
@@ -208,18 +203,14 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
             <DriveIcon className="mac-desktop-icon__art" />
             <span>Macintosh HD</span>
           </button>
-          {open && (
-            <>
-              <button type="button" className="mac-desktop-icon" onClick={() => openApp("now")}>
-                <NotesIcon className="mac-desktop-icon__art" />
-                <span>Now</span>
-              </button>
-              <button type="button" className="mac-desktop-icon" onClick={() => openApp("mail")}>
-                <MailIcon className="mac-desktop-icon__art" />
-                <span>Mail</span>
-              </button>
-            </>
-          )}
+          <button
+            type="button"
+            className="mac-desktop-icon"
+            onClick={open ? () => openApp("ipod") : onOpen}
+          >
+            <IpodIcon className="mac-desktop-icon__art" />
+            <span>iPod</span>
+          </button>
         </div>
 
         {open &&
@@ -236,6 +227,7 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
               {win.id === "mail" && <MailApp />}
               {win.id === "finder" && <FinderApp onOpen={openApp} />}
               {win.id === "site" && <NowPage inset />}
+              {win.id === "ipod" && <IpodApp />}
             </MacWindow>
           ))}
 
@@ -250,12 +242,8 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
             <button type="button" className="mac-dock__item" onClick={() => openApp("mail")} aria-label="Mail">
               <MailIcon />
             </button>
-            <button type="button" className="mac-dock__item" onClick={() => openApp("site")} aria-label="Website">
-              <SiteIcon />
-            </button>
-            <span className="mac-dock__rule" />
-            <button type="button" className="mac-dock__text" onClick={onClose}>
-              Website
+            <button type="button" className="mac-dock__item" onClick={() => openApp("ipod")} aria-label="iPod">
+              <IpodIcon />
             </button>
           </nav>
         )}
@@ -305,11 +293,30 @@ function FinderApp({ onOpen }: { onOpen: (id: AppId) => void }) {
           </button>
         </li>
         <li>
-          <button type="button" onClick={() => onOpen("site")}>
-            {site.name}
+          <button type="button" onClick={() => onOpen("ipod")}>
+            iPod
           </button>
         </li>
       </ul>
+    </div>
+  );
+}
+
+function IpodApp() {
+  return (
+    <div className="ipod">
+      <div className="ipod__screen">
+        <p className="ipod__title">iPod</p>
+        <p className="ipod__track">Still finding</p>
+        <p className="ipod__meta">the new place.</p>
+      </div>
+      <div className="ipod__wheel" aria-hidden="true">
+        <span className="ipod__mark ipod__mark--n">menu</span>
+        <span className="ipod__mark ipod__mark--w">⏮</span>
+        <span className="ipod__mark ipod__mark--e">⏭</span>
+        <span className="ipod__mark ipod__mark--s">⏯</span>
+        <span className="ipod__hub" />
+      </div>
     </div>
   );
 }
@@ -349,7 +356,7 @@ function MacWindow({
 
   return (
     <section
-      className={`mac-window${active ? " is-active" : ""}`}
+      className={`mac-window${active ? " is-active" : ""}${win.id === "ipod" ? " mac-window--ipod" : ""}`}
       style={{
         width: win.w,
         height: win.h,

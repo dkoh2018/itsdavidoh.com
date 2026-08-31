@@ -172,11 +172,16 @@ a {
 
 /* Layer 2 — OS peek + expanded desktop */
 
-.mac-wallpaper {
-  background:
-    radial-gradient(ellipse at 70% 0%, rgba(186, 210, 230, 0.55), transparent 42%),
-    radial-gradient(ellipse at 30% 80%, rgba(120, 140, 150, 0.35), transparent 50%),
-    linear-gradient(180deg, #8ea4b4 0%, #c5d0d6 42%, #6d7a80 100%);
+.mac-peek__desk {
+  position: absolute;
+  inset: 0;
+  background: #5c614a;
+}
+
+.mac-wallpaper-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .mac-peek {
@@ -202,11 +207,6 @@ a {
   pointer-events: auto;
 }
 
-.mac-peek__desk {
-  position: absolute;
-  inset: 0;
-}
-
 .mac-peek__hit {
   position: absolute;
   top: 0;
@@ -228,15 +228,15 @@ a {
 
 .mac-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 28px;
+  right: 12px;
   z-index: 80;
-  width: 40px;
-  height: 40px;
+  width: 18px;
+  height: 18px;
   padding: 0;
-  border: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
+  background: linear-gradient(#f4f4f0, #c8c8c4);
   cursor: pointer;
 }
 
@@ -246,9 +246,9 @@ a {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 16px;
-  height: 2px;
-  background: #fff;
+  width: 8px;
+  height: 1.5px;
+  background: #333;
 }
 
 .mac-close::before {
@@ -267,11 +267,16 @@ a {
   justify-content: space-between;
   height: 24px;
   padding: 0 10px;
-  background: rgba(16, 16, 16, 0.78);
-  color: #f4f4f2;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(214, 214, 210, 0.62));
+  color: #1a1a18;
   font-family: var(--font-sans);
   font-size: 13px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(16px);
+}
+
+.mac-menubar__mark {
+  color: #d23a22;
 }
 
 .mac-menubar__left,
@@ -279,6 +284,11 @@ a {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.mac-menubar__dots {
+  letter-spacing: 0.08em;
+  opacity: 0.7;
 }
 
 .mac-menubar__app {
@@ -302,7 +312,7 @@ a {
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
+  color: #d23a22;
   cursor: pointer;
 }
 
@@ -357,10 +367,10 @@ a {
   padding: 0;
   border: 0;
   background: none;
-  color: #f4f4f0;
+  color: #f7f7f2;
   font-family: var(--font-sans);
   font-size: 11px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
   cursor: pointer;
 }
 
@@ -483,30 +493,130 @@ a {
   cursor: pointer;
 }
 
-.mac-app--finder button:hover {
-  text-decoration: underline;
+.mac-window--ipod {
+  background: linear-gradient(#f4f4f0, #c8c8c4);
+}
+
+.mac-window--ipod .mac-window__body {
+  background: transparent;
+  overflow: hidden;
+}
+
+.ipod {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 18px 18px 22px;
+  background: linear-gradient(#f7f7f4, #d0d0cc);
+}
+
+.ipod__screen {
+  width: 100%;
+  height: 38%;
+  padding: 12px;
+  border-radius: 6px;
+  background: linear-gradient(#2a3a32, #0e1612);
+  color: #c6e0c0;
+  font-family: var(--font-mono);
+}
+
+.ipod__title {
+  margin: 0 0 10px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.ipod__track {
+  margin: 0;
+  font-size: 15px;
+}
+
+.ipod__meta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.ipod__wheel {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  margin-top: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #f4f4f0, #c4c4c0);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.ipod__hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(#fff, #ddd);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -50%);
+}
+
+.ipod__mark {
+  position: absolute;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #6a6a66;
+  text-transform: lowercase;
+}
+
+.ipod__mark--n {
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ipod__mark--s {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+}
+
+.ipod__mark--w {
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+}
+
+.ipod__mark--e {
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
 }
 
 .mac-dock {
   position: absolute;
   left: 50%;
-  bottom: 14px;
+  bottom: 10px;
   z-index: 70;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
-  transform: translateX(-50%);
-  backdrop-filter: blur(14px);
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 18px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 18px 18px 22px 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(180, 180, 176, 0.32));
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transform: translateX(-50%) perspective(400px) rotateX(8deg);
+  backdrop-filter: blur(18px);
 }
 
 .mac-dock__item {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border: 0;
   background: none;
@@ -514,26 +624,9 @@ a {
 }
 
 .mac-dock__item svg {
-  width: 46px;
-  height: 46px;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
-}
-
-.mac-dock__rule {
-  width: 1px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.mac-dock__text {
-  padding: 0 6px;
-  border: 0;
-  background: none;
-  color: #f7f7f4;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.28));
 }
 
 @media (max-width: 768px) {
