@@ -2,107 +2,835 @@
 @tailwind components;
 @tailwind utilities;
 
-::-webkit-scrollbar {
-  display: none;
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --large-font-size: 8vw;
+  --small-font-size: 1.33333vw;
+  --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --underline-color: #1116;
+  --underline-color-hover: #111111b3;
+  --underline-shadow-hero: #00000047;
 }
 
-scrollbar-width: none; /* firefox */
--ms-overflow-style: none; /* IE/Edge */
+.mac-peek,
+.mac-peek *,
+.mac-window,
+.mac-window * {
+  box-sizing: border-box;
+}
 
+html,
 body {
-  font-family: var(--font-geist-mono);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.625;
-  color: #111827;
-  background: #fbfcf8;
+  margin: 0;
   padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 2vw;
+  font-weight: 400;
+  line-height: 1.35em;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.os-open,
+html.os-open body {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+/* Layer 1 — the website */
+
+.site {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.site--inset {
+  min-height: 100%;
+  background: var(--paper);
+}
+
+.site--inset .site__big {
+  height: auto;
+  min-height: 0;
+  padding: 28px 28px 16px;
+  font-size: clamp(2rem, 7vw, 3.4rem);
+}
+
+.site--inset .site__small {
+  padding: 12px 28px 28px;
+}
+
+.site__big {
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  height: 50vh;
+  max-width: 1510px;
+  margin: 0;
+  padding: 10vw 10vw 2.5vw;
+  font-family: var(--font-sans);
+  font-size: var(--large-font-size);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3em;
+}
+
+.site__underline {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  box-shadow: inset 0 max(-5px, -0.045em) 0 var(--underline-shadow-hero);
+  color: inherit;
+}
+
+.site__small {
+  max-width: 1510px;
+  padding: 2vw 10vw 5vw;
+  font-size: var(--small-font-size);
+  letter-spacing: 0.05em;
+  line-height: 1.2em;
+}
+
+.site__last-seen {
+  margin: 0 0 1.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site__cols {
+  display: flex;
+  flex-direction: row;
+  line-height: 1.5em;
+  text-transform: uppercase;
+}
+
+.site__cols > div {
+  flex: 1 1;
+}
+
+.site__row {
   margin: 0;
 }
 
-body::before,
-body::after {
+.site__head {
+  text-decoration: none;
+}
+
+.site__link {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--underline-color);
+  text-decoration-thickness: max(1px, 0.06em);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.site__link:hover {
+  opacity: 0.5;
+}
+
+@media (min-width: 1440px) {
+  .site__small {
+    font-size: 16px;
+    line-height: 1.3em;
+  }
+}
+
+@media (max-width: 760px) {
+  .site__big {
+    height: auto;
+    min-height: 50vh;
+    padding: 18vw 5vw 14vw;
+  }
+
+  .site__small {
+    padding: 2vw 5vw 5vw;
+    font-size: 12px;
+    line-height: 1.3em;
+  }
+
+  .site__cols {
+    flex-direction: column;
+    gap: 1em;
+  }
+}
+
+/* Layer 2 — OS peek + expanded desktop */
+
+.mac-peek__desk {
+  position: absolute;
+  inset: 0;
+  background: #8a8458;
+}
+
+.mac-wallpaper-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mac-peek {
+  --mac-peek-size: 100px;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.mac-peek.is-open {
+  pointer-events: auto;
+}
+
+/* One live desktop. Collapsed = clip the same instance to the corner. */
+.mac-peek__port {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--mac-peek-size);
+  height: var(--mac-peek-size);
+  overflow: hidden;
+  border-radius: 0 0 0 8px;
+  box-shadow: -1px 1px 0 rgba(0, 0, 0, 0.16);
+}
+
+.mac-peek.is-open .mac-peek__port {
+  inset: 0;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: auto;
+}
+
+.mac-peek__desktop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100vw;
+  height: 100vh;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.mac-peek.is-open .mac-peek__desktop {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mac-peek:not(.is-open) .mac-peek__desktop {
+  pointer-events: none;
+}
+
+.mac-peek__hit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 45;
+  width: var(--mac-peek-size);
+  height: var(--mac-peek-size);
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 0 8px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.mac-peek.is-open .mac-peek__hit {
+  display: none;
+}
+
+.mac-close {
+  position: absolute;
+  top: 28px;
+  right: 12px;
+  z-index: 80;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  background: linear-gradient(#f4f4f0, #c8c8c4);
+  cursor: pointer;
+}
+
+.mac-close::before,
+.mac-close::after {
   content: "";
   position: absolute;
-  display: block;
-  width: 2px;
-  height: 0;
-  background: #ededee;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 1.5px;
+  background: #333;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: #000;
+.mac-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
-aside a {
-  color: #3b49df;
-  text-decoration: underline;
+.mac-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-.overflow-y-auto {
-  overflow-y: auto;
+.mac-menubar {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(214, 214, 210, 0.62));
+  color: #1a1a18;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1;
+  backdrop-filter: blur(16px);
 }
 
-.bg-darkSlate {
-  background-color: #fbfcf8;
+.mac-menubar__mark {
+  color: #d23a22;
 }
 
-.text-darkText {
-  color: #111827;
+.mac-menubar__left,
+.mac-menubar__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
-.mt-20 {
-  margin-top: 5rem;
+.mac-menubar__dots {
+  letter-spacing: 0.08em;
+  opacity: 0.7;
 }
 
-.mb-16 {
-  margin-bottom: 4rem;
-}
-
-.text-center {
-  text-align: center;
-}
-
-.text-3xl {
-  font-size: 1.875rem;
-  line-height: 2.25rem;
-}
-
-.font-bold {
+.mac-menubar__app {
   font-weight: 700;
 }
 
-.mt-2 {
-  margin-top: 0.5rem;
+.mac-menubar__item {
+  opacity: 0.78;
 }
 
-.flex-grow {
-  flex-grow: 1;
+.mac-menubar__mark,
+.mac-menubar__search {
+  display: block;
+  width: 13px;
+  height: 13px;
 }
 
-.social-media-icons {
+.mac-menubar__apple {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d23a22;
+  cursor: pointer;
 }
 
-.social-media-icons a {
-  margin-right: 10px;
+.mac-apple {
+  position: relative;
 }
 
-p {
-  @apply text-sm;
-  @apply sm:text-sm;
+.mac-menu {
+  position: absolute;
+  top: 20px;
+  left: -8px;
+  min-width: 168px;
+  padding: 4px 0;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: #f3f3f1;
+  color: #111;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
-ul,
-li {
-  @apply text-sm;
-  @apply sm:text-sm;
+.mac-menu button {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
 
+.mac-menu button:hover {
+  background: #2f6ad8;
+  color: #fff;
+}
+
+.mac-icons {
+  position: absolute;
+  top: 24px;
+  right: 8px;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mac-desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 84px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f7f7f2;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.15;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mac-desktop-icon__art {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+}
+
+.mac-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 6px 6px 4px 4px;
+  background: #f7f7f5;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.mac-window.is-active {
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+}
+
+.mac-window__bar {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-bottom: 1px solid #a8a8a2;
+  background: linear-gradient(#eeeae4 0%, #d5d1ca 48%, #c4c0b8 52%, #d8d4cc 100%);
+  cursor: grab;
+  user-select: none;
+}
+
+.mac-window.is-active .mac-window__bar {
+  background: linear-gradient(#f4f1ea 0%, #ddd8d0 48%, #c8c3bb 52%, #e0dcd4 100%);
+}
+
+.mac-window__jewels {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mac-window__jewel {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.mac-window__jewel--close {
+  border: 1px solid #b04338;
+  background: radial-gradient(circle at 35% 30%, #ffc0b4, #ed6a5e 55%, #c14f44);
+  cursor: pointer;
+}
+
+.mac-window__jewel--min {
+  border: 1px solid #c99a2e;
+  background: radial-gradient(circle at 35% 30%, #ffe6a8, #f5c04e 55%, #c99a2e);
+}
+
+.mac-window__jewel--zoom {
+  border: 1px solid #3e9a34;
+  background: radial-gradient(circle at 35% 30%, #c8f0b4, #62c554 55%, #3e9a34);
+}
+
+.mac-window__title {
+  font-size: 12px;
+  text-align: center;
+  color: #222;
+}
+
+.mac-window__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #fff;
+}
+
+.mac-app {
+  padding: 20px 22px;
+  font-size: 15px;
   line-height: 1.5;
+}
+
+.mac-app--now h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mac-app--now p,
+.mac-app--mail p {
+  margin: 0;
+}
+
+.mac-app__button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 10px;
+  border: 1px solid #222;
+  text-decoration: none;
+}
+
+.mac-app__button:hover {
+  background: #111;
+  color: #fff;
+}
+
+.mac-app__hint {
+  margin: 0 0 12px;
+  color: #6a6a6a;
+  font-size: 13px;
+}
+
+.mac-app--finder ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mac-app--finder li + li {
+  border-top: 1px solid #d8d8d8;
+}
+
+.mac-app--finder button {
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mac-window--device,
+.mac-window--device.is-active {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mac-window--device .mac-window__body {
+  overflow: visible;
+  background: none;
+}
+
+.ipod-device {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  height: 430px;
+  padding: 28px 22px 26px;
+  border: 1px solid #b0b0aa;
+  border-radius: 44px;
+  background:
+    linear-gradient(165deg, #ffffff 0%, #f7f7f3 28%, #ecece6 62%, #cfcfc8 100%);
+  font-size: 12px;
+  line-height: 1.2;
+  box-shadow:
+    0 32px 54px rgba(0, 0, 0, 0.42),
+    0 2px 0 #fff inset,
+    10px 0 20px rgba(0, 0, 0, 0.12) inset,
+    -7px 0 14px rgba(255, 255, 255, 0.65) inset,
+    0 22px 30px rgba(0, 0, 0, 0.14) inset;
+}
+
+.ipod-device::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: 46px;
+  background: linear-gradient(180deg, #f2f2ee, #9a9a94);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.28);
+}
+
+.ipod-device::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  width: 54px;
+  height: 90px;
+  border-radius: 40px 10px 80px 20px;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.ipod-device__jack,
+.ipod-device__hold {
+  position: absolute;
+  top: 7px;
+  height: 6px;
+  border-radius: 3px;
+  background: #2a2a28;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.ipod-device__jack {
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+}
+
+.ipod-device__hold {
+  right: 38px;
+  width: 18px;
+  background: linear-gradient(#d0d0ca, #8a8a84);
+}
+
+.ipod-device__close {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid #8a3a2e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb0a0, #e36a56 55%, #a83a2e);
+  cursor: pointer;
+}
+
+.ipod-device__face {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ipod-device__bezel {
+  flex: 0 0 42%;
+  height: 42%;
+  padding: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(#2c2c2a, #111110);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 6px 12px rgba(0, 0, 0, 0.62);
+}
+
+.ipod-device__lcd {
+  height: 100%;
+  overflow: hidden;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 30%),
+    linear-gradient(#9fc894, #5a7850);
+  color: #142016;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.25;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.22);
+}
+
+.ipod-device__title {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ipod-device__now {
+  margin: 8px 0 0;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.ipod-device__track {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ipod-device__meta {
+  margin: 3px 0 0;
+  font-size: 11px;
+}
+
+.ipod-device__wheel {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  margin: auto auto 2px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 32%, #e8e8e2, #c2c2bc 54%, #8e8e88);
+  box-shadow:
+    0 1px 0 #fff,
+    inset 0 10px 18px rgba(0, 0, 0, 0.28),
+    inset 0 -3px 6px rgba(255, 255, 255, 0.28),
+    0 12px 20px rgba(0, 0, 0, 0.18);
+}
+
+.ipod-device__hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(#ffffff, #e4e4de);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 #fff,
+    inset 0 -3px 4px rgba(0, 0, 0, 0.12);
+  transform: translate(-50%, -50%);
+}
+
+.ipod-device__lab {
+  position: absolute;
+  color: #6a6a66;
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
+}
+
+.ipod-device__lab--n {
+  top: 16px;
+  left: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.ipod-device__lab--s {
+  bottom: 18px;
+  left: 50%;
+  font-size: 13px;
+  transform: translateX(-50%);
+}
+
+.ipod-device__lab--w {
+  top: 50%;
+  left: 16px;
+  font-size: 12px;
+  transform: translateY(-50%);
+}
+
+.ipod-device__lab--e {
+  top: 50%;
+  right: 16px;
+  font-size: 12px;
+  transform: translateY(-50%);
+}
+
+.mac-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  z-index: 70;
+  transform: translateX(-50%);
+}
+
+.mac-dock__shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 5px 18px 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 0;
+  border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62),
+    rgba(210, 210, 206, 0.3) 42%,
+    rgba(150, 150, 146, 0.2)
+  );
+  box-shadow:
+    0 18px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+}
+
+.mac-dock__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.mac-dock__face svg {
+  display: block;
+  width: 50px;
+  height: 50px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+}
+
+.mac-dock__mirror {
+  display: block;
+  height: 20px;
+  overflow: hidden;
+  opacity: 0.38;
+  pointer-events: none;
+  transform: scaleY(-1);
+  mask-image: linear-gradient(#000, transparent);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+}
+
+.mac-dock__mirror svg {
+  display: block;
+  width: 50px;
+  height: 50px;
+}
+
+@media (max-width: 768px) {
+  .mac-menubar__item {
+    display: none;
+  }
 }

@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
-import { ThemeProvider } from "next-themes";
-import HeaderSection from "./_components/headersection";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: `davidoh`,
+  title: "David Oh",
+  description:
+    "I work in data engineering. Before that, finance. Chicago for a long time. Southern California now.",
 };
 
 export default function RootLayout({
@@ -16,21 +23,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistMono.className}`}
+      className={`${inter.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className="overflow-y-auto bg-darkSlate text-darkText">
-        <ThemeProvider attribute="class">
-          <HeaderSection />
-          <div className="flex-grow">{children}</div>
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
