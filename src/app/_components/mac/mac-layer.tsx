@@ -262,7 +262,7 @@ export function MacLayer({ open, onOpen, onClose }: MacLayerProps) {
       </div>
 
       {!open && (
-        <button type="button" className="mac-curl" onClick={onOpen} aria-label="Open desktop" />
+        <button type="button" className="mac-peek__hit" onClick={onOpen} aria-label="Open desktop" />
       )}
       {open && <button type="button" className="mac-close" onClick={onClose} aria-label="Back to website" />}
     </div>
@@ -273,7 +273,7 @@ function NowApp() {
   return (
     <div className="mac-app mac-app--now">
       <h2>Updated August 2026</h2>
-      <p>{site.lastSeen}</p>
+      <p>{site.now}</p>
     </div>
   );
 }
